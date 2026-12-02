@@ -1,4 +1,5 @@
-seed = 42
+SEED = 42
+THRESHOLD = 0.26
 
 # Import Blocks
 
@@ -49,6 +50,7 @@ three_values_cols = [
     "TechSupport",
     "MultipleLines",
     "OnlineSecurity",
+    "OnlineBackup",
     "DeviceProtection",
     "StreamingTV",
     "StreamingMovies",
@@ -78,10 +80,10 @@ y = df["Churn"]
 # Splitting Data
 
 X_train, X_validation, y_train, y_validation = train_test_split(
-    X, y, random_state=seed, train_size=0.7, stratify=y
+    X, y, random_state=SEED, train_size=0.7, stratify=y
 )
 X_validation, X_test, y_validation, y_test = train_test_split(
-    X_validation, y_validation, random_state=seed, test_size=0.5, stratify=y_validation
+    X_validation, y_validation, random_state=SEED, test_size=0.5, stratify=y_validation
 )
 # ____________________________________________________________________________________________________
 
@@ -130,7 +132,7 @@ X_train, X_validation, X_test = X_sets
 
 xgbc = XGBClassifier(
     n_estimators=150,
-    random_state=seed,
+    random_state=SEED,
     max_depth=3,
     min_child_weight=0.1,
     subsample=0.8,
@@ -152,14 +154,14 @@ X_train, X_validation, X_test = X_sets
 models = {
     "RandomForest": RandomForestClassifier(
         n_estimators=100,
-        random_state=seed,
+        random_state=SEED,
         max_depth=3,
         min_samples_leaf=5,
         min_samples_split=20,
     ),
     "XGBoost": XGBClassifier(
         n_estimators=150,
-        random_state=seed,
+        random_state=SEED,
         max_depth=3,
         learning_rate=0.03,
         min_child_weight=0.1,
@@ -191,7 +193,7 @@ print(f""" ____________________________
 |  Best Model is:  ({best_model}) |
 |____________________________|\n\n""")
 
-THRESHOLD = 0.26
+
 y_prob = models[best_model].predict_proba(X_test)
 y_pred = np.array(y_prob >= THRESHOLD, dtype=int)[:, 1]
 
